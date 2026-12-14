@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data:; media-src 'self'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>FrameKrylov: Stiffness-Weighted Transport of Rest Compliance for Truncated Newton–Krylov Dynamics</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#121212;--muted:#5d5d5d;--edge:#e3e3e3;--soft:#f6f6f6}
+body{margin:0;color:var(--ink);background:white;font:1rem/1.5 -apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;letter-spacing:-.01em;-webkit-font-smoothing:antialiased}
+main{max-width:1192px;width:92%;margin:auto;padding:0 0 64px}
+h1{text-align:center;font-family:Georgia,"Times New Roman",serif;font-size:clamp(2.55rem,4.3vw,3.95rem);line-height:1.045;font-weight:400;letter-spacing:-.045em;max-width:1070px;margin:clamp(40px,5vw,75px) auto 44px;text-wrap:balance}
+h1 strong{font-weight:700;letter-spacing:-.054em}
+button,input,select{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}
+button{border:0;background:transparent;line-height:1.25;transition:background .16s,color .16s}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid #333;outline-offset:4px}
+button:hover{color:#000;background:#eee}
+nav,.filters{display:flex;justify-content:center;align-items:center;gap:.35rem;flex-wrap:wrap}
+nav button,.filters button{font-weight:500;border-radius:28px;padding:10px 17px;letter-spacing:-.015em;color:#525252;font-size:.95rem}
+button[aria-pressed=true]{color:white;background:#161616}
+#study{margin-top:24px}
+#grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px 17px}
+figure{margin:0;min-width:0}
+canvas{display:block;width:100%;height:auto;aspect-ratio:5/3;background:#f6f6f6;border-radius:13px}
+figcaption{display:flex;justify-content:space-between;align-items:baseline;padding:8px 4px 0;gap:.2rem;line-height:1.25}
+figcaption b{font-size:1rem;font-weight:500;letter-spacing:-.028em}
+figcaption span{font-size:.9rem;color:var(--muted);font-variant-numeric:tabular-nums}
+figure.ours b,figure.ours span{font-weight:700;color:#111}
+#controls{display:flex;align-items:center;gap:14px;margin:18px auto 10px;min-height:38px}
+.icon{width:36px;height:36px;padding:8px;flex-shrink:0;border-radius:50%;display:grid;place-items:center}
+svg{display:block;width:20px;height:20px;fill:currentColor}
+#play{color:white;background:#111}
+#play:hover{background:#414141}
+#play.paused .pause,#play:not(.paused) .triangle{display:none}
+#seek{--p:0%;appearance:none;min-width:0;flex-grow:1;height:26px;margin:0;background:linear-gradient(to right,#191919 var(--p),#dedede var(--p)) center/100% 3px no-repeat}
+#seek::-webkit-slider-thumb{appearance:none;background:#171717;width:12px;height:12px;border-radius:100%}
+#seek::-moz-range-thumb{background:#171717;width:12px;height:12px;border:0;border-radius:100%}
+#step,#speed,.detail{font-variant-numeric:tabular-nums;font-size:.875rem;color:var(--muted)}
+#speed{font-weight:600;color:var(--ink);padding:7px;border-radius:6px;min-width:47px}
+#step{min-width:95px;text-align:right}
+.detail{display:flex;gap:12px;justify-content:space-between;padding:0 1px}
+#master{position:absolute;top:0;left:0;opacity:0;pointer-events:none;width:1px;height:1px}
+#study.native #master{position:static;opacity:1;pointer-events:auto;width:100%;height:auto}
+#study.native #grid,#study.native #controls {display:none}
+#study:fullscreen{background:white;display:flex;justify-content:center;flex-direction:column;max-width:none;padding:3vh max(3vw,(100vw - 174vh)/2);overflow:auto}
+#results{margin-top:54px;border-top:1px solid var(--edge);padding-top:37px}
+.filters{gap:.28rem}
+.filters button{font-size:.91rem}
+#scope{margin:22px 0 15px;font-size:.9rem;color:var(--muted);display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+table{font-size:.965rem;border-spacing:0;border-collapse:separate;width:100%;text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+td,th{padding:16px 15px;border-bottom:1px solid #eaeaea;line-height:1.35;font-weight:400}
+thead th{border-top:1.5px solid #171717;border-bottom:1px solid #cacaca;font-weight:600;font-size:.885rem}
+th:first-child{text-align:left;padding-left:12px}
+tbody tr.ours>*{background:#f4f4f4;font-weight:700}
+tbody tr:last-child>*{border-bottom:1.5px solid #171717}
+thead span{display:block;font-size:.81rem;color:#666;font-weight:400}
+.tablebox{overflow:auto}
+.key{display:flex;justify-content:space-between;gap:10px;color:var(--muted);font-size:.875rem;flex-wrap:wrap;margin-top:16px}
+@media(max-width:920px){
+h1{font-size:clamp(2.25rem,5.3vw,3.15rem);margin-bottom:30px}
+#grid{gap:17px 11px}
+nav button,.filters button{padding:9px 12px;font-size:.89rem}
+figcaption b{font-size:.90rem}
+figcaption span{font-size:.86rem}
+figcaption{padding:7px 0 0}
+td,th{padding:13px 10px}
+}
+@media(max-width:760px){
+main{width:94%}
+h1{font-size:clamp(1.95rem,6.3vw,2.6rem);line-height:1.09;margin:34px auto 25px}
+#grid{grid-template-columns:repeat(2,1fr);gap:13px 9px}
+#study{margin-top:18px}
+#controls{gap:8px;margin-top:15px}
+#step{min-width:72px;font-size:.8rem}
+#speed{padding:6px 2px;min-width:36px}
+.detail,.key,#scope{font-size:.825rem;gap:5px}
+nav,.filters{gap:3px}
+nav button,.filters button{font-size:.86rem;padding:8px 10px}
+canvas{border-radius:8px}
+#results{margin-top:25px;padding-top:22px}
+#scope{margin:16px 0 11px}
+.key{flex-direction:column;gap:6px}
+th:first-child{position:sticky;left:0;background:#fff;box-shadow:1px 0 #eaeaea;padding-left:6px;z-index:1}
+tbody tr.ours th{background:#f4f4f4}
+table{font-size:.875rem}
+#study:fullscreen{padding:3vw}
+}
+@media(max-width:540px){
+figcaption{align-items:flex-start;flex-direction:column;gap:1px;padding-left:2px}
+figcaption span{font-size:.81rem}
+.detail{flex-direction:column;text-align:center;gap:1px}
+h1{margin-top:28px;font-size:clamp(1.73rem,7.25vw,2.35rem)}
+}
+</style>
+</head>
+<body>
+<main>
+<h1><strong>FrameKrylov:</strong> Stiffness-Weighted Transport of Rest Compliance for Truncated Newton–Krylov Dynamics</h1>
+<nav id="cases" aria-label="Simulation videos"></nav>
+<section id="study" aria-label="Synchronized simulation comparison">
+<video id="master" muted playsinline loop preload="auto" poster="media/joint.jpg" aria-label="Six synchronized simulation views"></video>
+<div id="grid"></div>
+<div id="controls">
+<button id="play" class="icon paused" aria-label="Play">
+<svg viewBox="0 0 24 24" aria-hidden="true"><path class="pause" d="M6 5h4v14H6zM14 5h4v14h-4z"/><path class="triangle" d="M7 4l13 8-13 8z"/></svg>
+</button>
+<input type="range" id="seek" min="0" max="240" value="0" step="1" aria-label="Video frame">
+<output id="step">Step 0 / 240</output>
+<button id="speed" aria-label="Change playback speed">1×</button>
+<button id="expand" aria-label="Fullscreen" class="icon">
+<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg>
+</button>
+</div>
+<div class="detail"><span id="condition"></span><span>Median wall time · 3 independent builds · RTX 4090 D</span></div>
+</section>
+<section id="results" aria-label="Full-trajectory metrics">
+<div id="filters" class="filters" role="group" aria-label="Benchmark selection"></div>
+<div id="scope"><span id="sample"></span><span>FP64 reference · Peak relative errors across runs</span></div>
+<div class="tablebox" tabindex="0" aria-label="Solver results">
+<table>
+<thead><tr><th scope="col">Solver</th><th scope="col">Total time<span>median</span></th><th scope="col">Position<span>max %</span></th><th scope="col">Strain<span>max %</span></th><th scope="col">Velocity<span>max %</span></th><th scope="col">Strict passes<span>trajectories</span></th><th scope="col">Capped steps<span>all runs</span></th></tr></thead>
+<tbody id="rows"></tbody>
+</table>
+</div>
+<div class="key"><span>Strict thresholds · position ≤ 0.1% · strain ≤ 0.1% · velocity ≤ 0.5%</span><span>Wall time = setup + rollout</span></div>
+</section>
+<noscript><video controls muted playsinline poster="media/joint.jpg" src="media/joint.mp4"></video></noscript>
+</main>
+<script>
+const data={"labels":{"reference":"FP64 reference","engine":"FrameKrylov","lbfgs":"L-BFGS (rest)","sms":"SMS (adapted)","newton_pcg":"Newton–PCG","vbd":"VBD (adapted)"},"cases":[{"slug":"joint","title":"Layered beam","parameters":"200× stiffness contrast","frames":[0,0,1,1,2,2,3,3,4,4,5,5,6,6,7,7,7,8,8,9,9,10,10,11,11,12,12,13,13,14,14,14,15,15,16,16,17,17,18,18,19,19,20,20,21,21,21,22,22,23,23,24,24,25,25,26,26,27,27,28,28,28,29,29,30,30,31,31,32,32,33,33,34,34,35,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,57,58,59,60,61,62,63,64,65,66,67,68,69,70,71,72,73,74,75,76,77,78,79,80,81,82,83,84,85,86,87,88,89,90,91,92,93,94,95,96,98,99,101,102,103,105,106,107,109,110,112,113,114,116,117,118,120,121,123,124,125,127,128,130,131,132,134,135,136,138,139,141,142,143,145,146,147,149,150,152,153,154,156,157,159,160,161,163,164,165,167,168,170,171,172,174,175,176,178,179,181,182,183,185,186,188,189,190,192,193,194,196,197,199,200,201,203,204,205,207,208,210,211,212,214,215,217,218,219,221,222,223,225,226,228,229,230,232,233,234,236,237,239,240],"fps":30,"steps":240,"dt":0.016666666666666666,"metrics":[{"method":"engine","n":1,"trajectories":3,"total_ms":77.45929801464081,"steps":240.0,"pos_pct":0.0015713250599483496,"strain_pct":0.002190166856501197,"vel_pct":0.0032286117641483086,"caps":0,"strict":3,"primary":3,"uncapped_strict":3,"linear_cap":0},{"method":"lbfgs","n":1,"trajectories":3,"total_ms":1868.4419389999998,"steps":240.0,"pos_pct":15.939449400963856,"strain_pct":6.3456382798116,"vel_pct":30.308359955208804,"caps":632,"strict":0,"primary":0,"uncapped_strict":0,"linear_cap":0},{"method":"sms","n":1,"trajectories":3,"total_ms":3538.724144,"steps":240.0,"pos_pct":0.8039654846833918,"strain_pct":0.3994897479326229,"vel_pct":2.2050382593041173,"caps":63,"strict":0,"primary":3,"uncapped_strict":0,"linear_cap":0},{"method":"newton_pcg","n":1,"trajectories":3,"total_ms":1656.172879,"steps":240.0,"pos_pct":2.5546475171542107,"strain_pct":0.959420168916433,"vel_pct":4.743529991478159,"caps":0,"strict":0,"primary":0,"uncapped_strict":0,"linear_cap":28},{"method":"vbd","n":1,"trajectories":3,"total_ms":8889.278251,"steps":240.0,"pos_pct":59.91202417266437,"strain_pct":24.91634829702791,"vel_pct":73.82747520342934,"caps":246,"strict":0,"primary":0,"uncapped_strict":0,"linear_cap":0}]},{"slug":"twist","title":"Cyclic torsion","parameters":"10,000× stiffness contrast · ν = 0.48","frames":[0,0,1,2,2,2,3,4,4,4,5,6,6,6,7,8,8,8,9,10,10,10,11,12,12,12,13,14,14,14,15,16,16,16,17,18,18,18,19,20,20,20,21,22,22,22,23,24,24,24,25,26,26,26,27,28,28,28,29,30,30,30,31,32,32,32,33,34,34,34,35,36,36,36,37,38,38,38,39,40,40,40,41,42,42,42,43,44,44,44,45,46,46,46,47,48,48,48,49,50,50,50,51,52,52,52,53,54,54,54,55,56,56,56,57,58,58,58,59,60,60,60,61,62,62,62,63,64,64,64,65,66,66,66,67,68,68,68,69,70,70,70,71,72,72,72,73,74,74,74,75,76,76,76,77,78,78,78,79,80,80,80,81,82,82,82,83,84,84,84,85,86,86,86,87,88,88,88,89,90,90,90,91,92,92,92,93,94,94,94,95,96,96],"fps":30,"steps":96,"dt":0.002777777777777778,"metrics":[{"method":"engine","n":1,"trajectories":3,"total_ms":79.2683160007,"steps":96.0,"pos_pct":0.003969520167491965,"strain_pct":0.006032946803958487,"vel_pct":0.0058418129498224785,"caps":0,"strict":3,"primary":3,"uncapped_strict":3,"linear_cap":0},{"method":"lbfgs","n":1,"trajectories":3,"total_ms":704.9778709999999,"steps":96.0,"pos_pct":126.89389361676287,"strain_pct":269.5624199019224,"vel_pct":98.32361070627341,"caps":273,"strict":0,"primary":0,"uncapped_strict":0,"linear_cap":0},{"method":"sms","n":1,"trajectories":3,"total_ms":5442.396129,"steps":96.0,"pos_pct":133.86868105598535,"strain_pct":209.26094662129242,"vel_pct":106.99316280869924,"caps":276,"strict":0,"primary":0,"uncapped_strict":0,"linear_cap":0},{"method":"newton_pcg","n":1,"trajectories":3,"total_ms":789.924009,"steps":96.0,"pos_pct":93.39756982308954,"strain_pct":132.07536773896337,"vel_pct":90.23021935785,"caps":0,"strict":0,"primary":0,"uncapped_strict":0,"linear_cap":0},{"method":"vbd","n":1,"trajectories":3,"total_ms":9355.827704,"steps":96.0,"pos_pct":119.29531856560223,"strain_pct":197.2388267677129,"vel_pct":115.49344024304906,"caps":285,"strict":0,"primary":0,"uncapped_strict":0,"linear_cap":0}]},{"slug":"tube","title":"Twisted tube","parameters":"75° initial twist","frames":[0,0,1,1,2,2,3,3,4,4,4,5,5,6,6,7,7,8,8,8,9,9,10,10,11,11,12,12,13,13,13,14,14,15,15,16,16,17,17,17,18,18,19,19,20,20,21,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,57,58,59,60,61,62,63,64,65,66,67,68,69,70,71,72,73,74,75,76,78,79,80,81,82,83,84,85,86,87,88,89,90,91,92,93,94,95,96,98,101,103,106,108,111,113,115,118,120,123,125,127,130,132,135,137,140,142,144,147,149,152,154,156,159,161,164,166,169,171,173,176,178,181,183,186,188,190,193,195,198,200,202,205,207,210,212,215,217,219,222,224,227,229,231,234,236,239,241,244,246,253,260,267,274,281,288,296,303,310,317,324,331,338,345,352,359,366,373,381,388,395,402,409,416,423,430,437,444,451,458,465,473,480,487,494,501,508,515,522,529,536,543,550,558,565,572,579,586,593,600],"fps":30,"steps":600,"dt":0.00125,"metrics":[{"method":"engine","n":1,"trajectories":3,"total_ms":168.3013979792595,"steps":600.0,"pos_pct":0.005220532246538959,"strain_pct":0.009954231758298687,"vel_pct":0.00865507616917483,"caps":0,"strict":3,"primary":3,"uncapped_strict":3,"linear_cap":0},{"method":"lbfgs","n":1,"trajectories":3,"total_ms":132.107057,"steps":600.0,"pos_pct":0.0006490979662615409,"strain_pct":0.0035185111937584474,"vel_pct":0.0015122460203085715,"caps":0,"strict":3,"primary":3,"uncapped_strict":3,"linear_cap":0},{"method":"sms","n":1,"trajectories":3,"total_ms":2247.622508,"steps":600.0,"pos_pct":0.0005154892225129728,"strain_pct":0.003403392716972842,"vel_pct":0.0015440773088088167,"caps":0,"strict":3,"primary":3,"uncapped_strict":3,"linear_cap":0},{"method":"newton_pcg","n":1,"trajectories":3,"total_ms":1200.171609,"steps":600.0,"pos_pct":0.014284839021091032,"strain_pct":0.02793093814470403,"vel_pct":0.027489557720577512,"caps":0,"strict":3,"primary":3,"uncapped_strict":3,"linear_cap":0},{"method":"vbd","n":1,"trajectories":3,"total_ms":718.1663249999999,"steps":600.0,"pos_pct":0.0007440699002136096,"strain_pct":0.00991102979699761,"vel_pct":0.003685949278524295,"caps":0,"strict":3,"primary":3,"uncapped_strict":3,"linear_cap":0}]},{"slug":"plate","title":"Falling plate","parameters":"Frictionless ground","frames":[0,2,3,5,6,8,9,11,12,14,16,17,19,20,22,23,25,26,28,29,31,33,34,36,37,39,40,42,43,45,46,48,50,51,53,54,56,57,59,60,62,64,65,67,68,70,71,73,74,76,78,79,81,82,84,85,87,88,90,91,93,95,96,98,99,101,102,104,105,107,108,110,112,113,115,116,118,119,121,122,124,126,128,129,131,133,135,137,138,140,142,144,146,147,149,151,153,155,156,158,160,162,164,166,167,169,171,173,175,176,178,180,182,184,185,187,189,191,193,194,196,198,200,202,203,205,207,209,211,212,214,216,218,220,222,223,225,227,229,231,232,234,236,238,240,241,243,245,247,249,250,252,254,262,270,278,286,294,302,310,318,326,334,342,350,358,366,374,382,390,398,406,414,422,430,439,447,455,463,471,479,487,495,503,511,519,527,535,543,551,559,567,575,583,591,599,607,615,623,631,639,647,655,663,671,679,687,695,703,711,719,727,735,743,751,759,767,775,784,792,800,808,816,824,832,840,848,856,864,872,880,888,896,904,912,920,928,936,944,952,960],"fps":30,"steps":960,"dt":0.00125,"metrics":[{"method":"engine","n":1,"trajectories":3,"total_ms":1175.3774150013924,"steps":960.0,"pos_pct":0.0017119313290661273,"strain_pct":0.16383263407818993,"vel_pct":0.006876620685614299,"caps":0,"strict":0,"primary":3,"uncapped_strict":0,"linear_cap":0},{"method":"lbfgs","n":1,"trajectories":3,"total_ms":667.461323,"steps":960.0,"pos_pct":0.05369247676111723,"strain_pct":6.582087896572765,"vel_pct":0.332438284749451,"caps":0,"strict":0,"primary":0,"uncapped_strict":0,"linear_cap":0},{"method":"sms","n":1,"trajectories":3,"total_ms":5100.870475,"steps":960.0,"pos_pct":0.003559926293536111,"strain_pct":0.5168145184038235,"vel_pct":0.038227895612652635,"caps":0,"strict":0,"primary":3,"uncapped_strict":0,"linear_cap":0},{"method":"newton_pcg","n":1,"trajectories":3,"total_ms":1464.728287,"steps":960.0,"pos_pct":0.28405725722371666,"strain_pct":2.5082444166819706,"vel_pct":0.18698767122092014,"caps":0,"strict":0,"primary":0,"uncapped_strict":0,"linear_cap":0},{"method":"vbd","n":1,"trajectories":3,"total_ms":1742.0773379999998,"steps":960.0,"pos_pct":0.02773829371870584,"strain_pct":0.9696938176053129,"vel_pct":0.09259148359387244,"caps":0,"strict":0,"primary":3,"uncapped_strict":0,"linear_cap":0}]},{"slug":"pull","title":"Unstructured solid","parameters":"6× stiffer core","frames":[0,0,1,1,2,2,2,3,3,4,4,4,5,5,6,6,6,7,7,8,8,8,9,9,10,10,10,11,11,12,12,12,13,13,14,14,14,15,15,16,16,16,17,17,18,18,18,19,19,20,20,20,21,21,22,22,22,23,23,24,24,24,25,25,26,26,26,27,27,28,28,28,29,29,30,30,30,31,31,32,32,32,33,33,34,34,34,35,35,36,36,36,37,37,38,38,38,39,39,40,40,40,41,41,42,42,42,43,43,44,44,44,45,45,46,46,46,47,47,48,48,48,49,49,50,50,50,51,51,52,52,52,53,53,54,54,54,55,55,56,56,56,57,57,58,58,58,59,59,60,60,60,61,61,62,62,62,63,63,64,64],"fps":30,"steps":64,"dt":0.004166666666666667,"metrics":[{"method":"engine","n":1,"trajectories":3,"total_ms":32.800732016563416,"steps":64.0,"pos_pct":0.0002575331383446779,"strain_pct":0.0006154813310553079,"vel_pct":0.0008034138230031345,"caps":0,"strict":3,"primary":3,"uncapped_strict":3,"linear_cap":0},{"method":"lbfgs","n":1,"trajectories":3,"total_ms":25.364504999999998,"steps":64.0,"pos_pct":0.00023042179258562487,"strain_pct":0.0004095962201981545,"vel_pct":0.0006808802250276024,"caps":0,"strict":3,"primary":3,"uncapped_strict":3,"linear_cap":0},{"method":"sms","n":1,"trajectories":3,"total_ms":442.61598699999996,"steps":64.0,"pos_pct":9.85251659672491e-05,"strain_pct":0.0003170594513911779,"vel_pct":0.00032509925269193414,"caps":0,"strict":3,"primary":3,"uncapped_strict":3,"linear_cap":0},{"method":"newton_pcg","n":1,"trajectories":3,"total_ms":287.981929,"steps":64.0,"pos_pct":0.005904355630709436,"strain_pct":0.0036478680004274656,"vel_pct":0.01458555422425512,"caps":0,"strict":3,"primary":3,"uncapped_strict":3,"linear_cap":0},{"method":"vbd","n":1,"trajectories":3,"total_ms":513.638504,"steps":64.0,"pos_pct":0.005249224739453375,"strain_pct":0.0038037341303475644,"vel_pct":0.015130072607260795,"caps":0,"strict":3,"primary":3,"uncapped_strict":3,"linear_cap":0}]}],"groups":{"stable":[{"method":"engine","n":16,"trajectories":48,"total_ms":3705.8108479380608,"steps":4184.0,"pos_pct":0.016602666247497264,"strain_pct":0.16383263407818993,"vel_pct":0.04045815219791578,"caps":0,"strict":45,"primary":48,"uncapped_strict":45,"linear_cap":0},{"method":"lbfgs","n":16,"trajectories":48,"total_ms":9582.810175999999,"steps":4184.0,"pos_pct":158.61626502507974,"strain_pct":343.3028843193116,"vel_pct":130.5891249289265,"caps":1559,"strict":27,"primary":33,"uncapped_strict":24,"linear_cap":0},{"method":"sms","n":16,"trajectories":48,"total_ms":39492.646152999994,"steps":4184.0,"pos_pct":133.86868105598535,"strain_pct":209.26094662129242,"vel_pct":106.99316280869924,"caps":339,"strict":33,"primary":45,"uncapped_strict":33,"linear_cap":0},{"method":"newton_pcg","n":16,"trajectories":48,"total_ms":14145.693118,"steps":4184.0,"pos_pct":93.39756982308954,"strain_pct":132.07536773896337,"vel_pct":90.23021935785,"caps":0,"strict":30,"primary":33,"uncapped_strict":30,"linear_cap":28},{"method":"vbd","n":16,"trajectories":48,"total_ms":49203.893025,"steps":4184.0,"pos_pct":119.29531856560223,"strain_pct":197.2388267677129,"vel_pct":115.49344024304906,"caps":843,"strict":21,"primary":36,"uncapped_strict":21,"linear_cap":0}],"stvk":[{"method":"engine","n":4,"trajectories":12,"total_ms":948.5040280222893,"steps":1080.0,"pos_pct":0.011980872438832111,"strain_pct":0.028256529699887924,"vel_pct":0.05916610478823068,"caps":0,"strict":12,"primary":12,"uncapped_strict":12,"linear_cap":0},{"method":"lbfgs","n":4,"trajectories":12,"total_ms":3903.430147,"steps":1080.0,"pos_pct":11.94079763465255,"strain_pct":6.534496159097324,"vel_pct":28.3766547161406,"caps":572,"strict":9,"primary":9,"uncapped_strict":9,"linear_cap":0},{"method":"sms","n":4,"trajectories":12,"total_ms":14682.704998,"steps":1080.0,"pos_pct":1.6089086521547404,"strain_pct":0.6671128739229758,"vel_pct":3.7665654554077848,"caps":78,"strict":6,"primary":9,"uncapped_strict":6,"linear_cap":0},{"method":"newton_pcg","n":4,"trajectories":12,"total_ms":6817.393802,"steps":1080.0,"pos_pct":6.853371242894954,"strain_pct":2.5726260547666904,"vel_pct":12.105666307182899,"caps":0,"strict":9,"primary":9,"uncapped_strict":9,"linear_cap":65}],"lognh":[{"method":"engine","n":4,"trajectories":12,"total_ms":868.0135040283203,"steps":1080.0,"pos_pct":0.009462910198792635,"strain_pct":0.022604298817186955,"vel_pct":0.042830223049039086,"caps":0,"strict":12,"primary":12,"uncapped_strict":12,"linear_cap":0},{"method":"lbfgs","n":4,"trajectories":12,"total_ms":4414.098189,"steps":1080.0,"pos_pct":14.592282353775593,"strain_pct":6.685635373199241,"vel_pct":31.179285130190866,"caps":563,"strict":9,"primary":9,"uncapped_strict":9,"linear_cap":0},{"method":"sms","n":4,"trajectories":12,"total_ms":14652.626978999999,"steps":1080.0,"pos_pct":1.4424130011787235,"strain_pct":0.6020855231226234,"vel_pct":3.5061543539784044,"caps":74,"strict":6,"primary":9,"uncapped_strict":6,"linear_cap":0},{"method":"newton_pcg","n":4,"trajectories":12,"total_ms":6698.571351,"steps":1080.0,"pos_pct":6.021572468822079,"strain_pct":2.271600606643857,"vel_pct":11.018111068975058,"caps":0,"strict":9,"primary":9,"uncapped_strict":9,"linear_cap":58}]}};
+const $=id=>document.getElementById(id);
+const video=$('master'),slider=$('seek'),stage=$('study');
+const views=[];
+const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let scene,mode='stable',rate=1,auto=!reduced,clock=0,callback=0,scrub=false,shouldResume=false;
+function choice(parent,label,action){
+ const b=document.createElement('button');b.textContent=label;b.type='button';b.onclick=action;
+ $(parent).appendChild(b);return b
+}
+function pressed(parent,n){
+ [...$(parent).children].forEach((b,i)=>b.setAttribute('aria-pressed',i===n?'true':'false'))
+}
+const timeString=v=>v<1000?v.toFixed(1)+' ms':(v/1000).toFixed(2)+' s';
+const pct=x=>x>=1?x.toFixed(2):x.toFixed(x<0.001?5:4);
+const modes=['stable','stvk','lognh','scene'];
+function table(){
+ const rows=mode==='scene'?scene.metrics:data.groups[mode],s=rows[0];
+ pressed('filters',modes.indexOf(mode));
+ $('sample').textContent=(mode==='scene'?scene.title:s.n+' cases')+' · '+s.steps.toLocaleString('en-US')+' steps · 3 runs';
+ $('rows').replaceChildren();
+ for(const r of rows){
+  const tr=document.createElement('tr');
+  if(r.method==='engine')tr.className='ours';
+  [data.labels[r.method],(r.total_ms/1000).toFixed(3)+' s',pct(r.pos_pct),pct(r.strain_pct),pct(r.vel_pct),r.strict+' / '+r.trajectories,r.caps.toLocaleString('en-US')].forEach((value,i)=>{
+   const cell=document.createElement(i===0?'th':'td');if(!i)cell.scope='row';
+   cell.textContent=value;tr.append(cell)
+  });$('rows').append(tr)
+ }
+}
+['Stable Neo-Hookean','StVK','Log Neo-Hookean','Selected scene'].forEach((s,i)=>choice('filters',s,()=>{mode=modes[i];table()}));
+for(const [method,label] of Object.entries(data.labels)){
+ const fig=document.createElement('figure'),canvas=document.createElement('canvas');
+ canvas.width=640;canvas.height=384;canvas.setAttribute('aria-label',label);
+ const caption=document.createElement('figcaption'),name=document.createElement('b'),value=document.createElement('span');
+ if(method==='engine')fig.className='ours';
+ name.textContent=label;caption.append(name,value);fig.append(canvas,caption);$('grid').append(fig);
+ views.push({ctx:canvas.getContext('2d',{alpha:false}),value,method});
+}
+function paint(src){
+ views.forEach(({ctx},i)=>ctx.drawImage(src,i%3*640,Math.floor(i/3)*444,640,384,0,0,640,384))
+}
+function atFrame(f){
+ const frame=Math.max(0,Math.min(scene.frames.length-1,f)),step=scene.frames[frame];
+ if(!scrub)slider.value=frame;
+ slider.style.setProperty('--p',100*frame/(scene.frames.length-1)+'%');
+ $('step').textContent='Step '+step+' / '+scene.steps;
+ views[0].value.textContent='t = '+(step*scene.dt).toFixed(3)+' s';
+}
+function repaint(t){
+ if(video.readyState>=2){
+  paint(video);atFrame(Math.floor(t*scene.fps+0.0001));
+ }
+}
+function draw(){
+ if(callback || video.paused)return;
+ if('requestVideoFrameCallback' in video){
+  callback=video.requestVideoFrameCallback((now,meta)=>{callback=0;repaint(meta.mediaTime);draw()})
+ }else{
+  callback=requestAnimationFrame(()=>{callback=0;repaint(video.currentTime);draw()})
+ }
+}
+function stopDraw(){
+ if(callback){if(video.cancelVideoFrameCallback)video.cancelVideoFrameCallback(callback);else cancelAnimationFrame(callback);callback=0}
+}
+function play(){
+ video.play().catch(()=>{if(video.paused)statusButton()});
+}
+function statusButton(){
+ $('play').classList.toggle('paused',video.paused);
+ $('play').setAttribute('aria-label',video.paused?'Play':'Pause');
+}
+video.onplay=()=>{statusButton();draw()};
+video.onpause=()=>{stopDraw();statusButton()};
+video.onseeked=()=>repaint(video.currentTime);
+video.onloadeddata=()=>{repaint(video.currentTime);if(auto)play()};
+video.onerror=()=>{stage.classList.add('native');video.controls=true};
+function select(i){
+ if(scene===data.cases[i])return;
+ video.pause();stopDraw();const stamp=++clock;
+ scene=data.cases[i];pressed('cases',i);
+ const path='media/'+scene.slug;
+ const image=new Image();image.onload=()=>{if(clock===stamp && video.readyState<2)paint(image)};image.src=path+'.jpg';
+ slider.max=scene.frames.length-1;atFrame(0);
+ views.slice(1).forEach(({method,value})=>value.textContent=timeString(scene.metrics.find(r=>r.method===method).total_ms));
+ $('condition').textContent=scene.parameters+' · Δt = '+(1000*scene.dt).toFixed(3)+' ms';
+ video.poster=path+'.jpg';video.src=path+'.mp4';video.playbackRate=rate;
+ video.setAttribute('aria-label',scene.title+' · synchronized physical steps');
+ if(auto)play();
+ table()
+}
+data.cases.forEach((c,i)=>choice('cases',c.title,()=>select(i)));
+$('play').onclick=()=>{auto=video.paused;if(auto)play();else video.pause()};
+slider.onpointerdown=()=>{scrub=true;shouldResume=!video.paused;video.pause()};
+function endScrub(){if(scrub){scrub=false;if(shouldResume)play()}}
+slider.onpointerup=slider.onpointercancel=slider.onlostpointercapture=endScrub;
+slider.oninput=()=>{const f=+slider.value;atFrame(f);video.currentTime=(f+.01)/scene.fps};
+$('speed').onclick=()=>{rate=rate===1?0.5:rate===0.5?0.25:rate===0.25?2:1;video.playbackRate=rate;$('speed').textContent=rate+'×'};
+if(!stage.requestFullscreen)$('expand').hidden=true;
+$('expand').onclick=()=>{if(document.fullscreenElement)document.exitFullscreen();else stage.requestFullscreen()};
+document.onfullscreenchange=()=>$('expand').setAttribute('aria-label',document.fullscreenElement?'Exit fullscreen':'Fullscreen');
+document.addEventListener('visibilitychange',()=>{if(document.hidden)video.pause();else if(auto)play()});
+select(0)
+</script>
+</body>
+</html>
