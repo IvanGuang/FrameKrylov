@@ -233,13 +233,26 @@ table.stress thead th:nth-child(n+2):nth-child(-n+6){width:calc((100% - var(--me
  td,th{height:3.25rem}
  th:first-child{line-height:1.12}
 }
+
+#clay-link{display:inline-flex;align-items:center;gap:7px;color:#623fa0;border:1px solid #ddd3ef;background:#f8f5ff;font:600 14px/1.3 Arial,sans-serif;border-radius:22px;padding:7px 15px;margin:13px auto 0}
+#clay-link:hover{background:#f1ebff}
+#clay-link svg{width:13px;height:13px;fill:currentColor}
+#clay{margin:clamp(32px,5vw,72px) auto 32px;max-width:1030px;scroll-margin-top:16px;text-align:center;border-top:1px solid #e2deee;padding-top:1.6em}
+#clay h2{font:normal clamp(1.75rem,3.4vw,2.5rem)/1.14 "Times New Roman",serif;margin:0;letter-spacing:-.03em;color:#20223b}
+#clay p{max-width:43em;margin:9px auto 18px;font-size:clamp(1rem,1.55vw,1.17rem);line-height:1.45;text-wrap:pretty}
+#clay video{display:block;margin:0 auto;width:100%;height:auto;max-width:960px;aspect-ratio:16/9;background:#fff;border-radius:8px;border:1px solid #e2deee;box-sizing:border-box}
+#clay .measures{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));max-width:900px;margin:18px auto 0;gap:3px;color:#5c6177;font:normal clamp(.78rem,1.4vw,1rem)/1.24 Arial,sans-serif}
+#clay .measures div+div{border-left:1px solid #e2deee}
+#clay b{display:block;font-size:clamp(1.3rem,2.7vw,1.8rem);letter-spacing:-.02em;color:#663d9e;margin-bottom:5px}
+#clay .note{margin:12px auto 0;font:normal .91rem/1.4 Arial,sans-serif;color:#545c75}
 </style>
 </head>
 <body>
 <main>
 <header><h1>FrameKrylov</h1>
 <p>When soft and stiff materials deform together, fine meshes can make each simulation step expensive.</p>
-<div>Work in progress</div></header>
+<div>Work in progress</div>
+<button id="clay-link" type="button" aria-controls="clay"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 1.5 14 8 3 14.5Z"/></svg>Watch clay rolling</button></header>
 <nav id="cases" aria-label="Simulation videos"></nav>
 <section id="study" aria-label="Synchronized simulation comparison">
 <video id="master" muted playsinline loop preload="auto" poster="media/buckle.jpg" aria-label="Synchronized simulation views"></video>
@@ -263,6 +276,13 @@ table.stress thead th:nth-child(n+2):nth-child(-n+6){width:calc((100% - var(--me
 <div><label><span id="dimension"></span><b id="sizeValue"></b></label><svg viewBox="0 0 500 64" id="shapeChart" preserveAspectRatio="none" role="img" aria-label="Deformation over time"></svg></div>
 <div><label><span id="forceTitle"></span><b id="forceValue"></b></label><svg viewBox="0 0 500 64" id="forceChart" preserveAspectRatio="none" role="img" aria-label="Reaction force over time"></svg></div>
 </div>
+</section>
+<section id="clay" aria-labelledby="clay-title">
+<h2 id="clay-title">Rolling a cylinder into a ball</h2>
+<p>A rotating die closes around a viscoelastic cylinder. As the die opens, the clay keeps its rounded shape and slowly begins to recover.</p>
+<video id="clay-film" aria-label="Simulated purple clay during rolling, holding and release, with contact force and radius variation" src="media/clay.mp4" poster="media/clay-96.png" width="1920" height="1080" muted playsinline controls preload="none">A 60 mm diameter cylinder is rolled into a ball over 350 simulated steps.</video>
+<div class="measures" aria-label="Variation in surface radius"><div><b>17.49%</b>Initial cylinder</div><div><b>1.79%</b>Tool removed</div><div><b>2.84%</b>After 0.9 s of recovery</div></div>
+<p class="note">Each percentage is the standard deviation of surface vertex radii divided by their mean.</p>
 </section>
 <section id="results" aria-label="Measurements">
 <div id="bar">
@@ -594,6 +614,22 @@ function openSection(){
 if(location.hash==='#mesh-stress'){mode='stress';select(1)}else select(location.hash==='#bottle'?5:location.hash==='#foam'?6:0);
 window.addEventListener('hashchange',openSection);
 if(location.hash)requestAnimationFrame(openSection);
+
+const clayFilm=$('clay-film'),clayJump=$('clay-link');
+function showClay(start){
+ auto=false;video.pause();
+ $('clay').scrollIntoView({block:'start'});
+ if(start){if(clayFilm.ended)clayFilm.currentTime=0;clayFilm.play().catch(()=>{});}
+}
+clayJump.addEventListener('click',()=>{
+ if(location.hash!=='#clay')history.pushState(null,'','#clay');
+ showClay(true);
+ clayFilm.focus({preventScroll:true});
+});
+clayFilm.addEventListener('play',()=>{auto=false;video.pause()});
+video.addEventListener('play',()=>clayFilm.pause());
+window.addEventListener('hashchange',()=>{if(location.hash==='#clay')showClay(!reduced);else clayFilm.pause()});
+if(location.hash==='#clay')requestAnimationFrame(()=>showClay(!reduced));
 </script>
 </body>
 </html>
