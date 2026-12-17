@@ -1,0 +1,3 @@
+suite,tasks,method,backend,target,both_tested,joint_passes,oec_mean_s,baseline_mean_s,baseline_over_oec,oec_faster
+General,60,L-BFGS-PD,Jittor,primary,54,54,0.404665262,2.465322945,6.092252477,53
+General,60,L-BFGS-PD,Jittor,strict,54,53,0.404316011,2.937396621,7.265100912,53

@@ -1,0 +1,22 @@
+scene_id,task,steps,method,primary_status,strict_status,complete_s
+B_g300,Buckling,120,OEC (PCG),pass,pass,2.0538932719826697
+A_g300,Sheet,120,OEC (PCG),pass,pass,19.464394650995732
+dense/D,Beam,240,OEC (PCG),pass,pass,4.736680172085762
+dense/twist_r10000_nu48,Twist,96,OEC (PCG),pass,pass,3.4733999269604685
+orig/F,Tube,600,OEC (PCG),pass,pass,2.195125958144665
+history/p01,Bottle,318,OEC (PCG),pass,pass,6.193648153007031
+history/v03,Clay,350,OEC (PCG),pass,pass,18.405088869035243
+B_g300,Buckling,120,BoomerAMG,pass,pass,11.78706426602602
+A_g300,Sheet,120,BoomerAMG,pass,pass,56.58814726603031
+dense/D,Beam,240,BoomerAMG,pass,pass,39.09741189587116
+dense/twist_r10000_nu48,Twist,96,BoomerAMG,pass,pass,42.76762571907044
+orig/F,Tube,600,BoomerAMG,pass,pass,19.162880873858928
+history/p01,Bottle,318,BoomerAMG,pass,pass,15.909242969989776
+history/v03,Clay,350,BoomerAMG,pass,pass,38.83402633798122
+B_g300,Buckling,120,Local + AMG,pass,pass,11.689801055014133
+A_g300,Sheet,120,Local + AMG,pass,pass,54.64799557197094
+dense/D,Beam,240,Local + AMG,timeout,timeout,61.93489310801029
+dense/twist_r10000_nu48,Twist,96,Local + AMG,pass,pass,45.20429191493988
+orig/F,Tube,600,Local + AMG,pass,pass,25.96533060079813
+history/p01,Bottle,318,Local + AMG,pass,pass,17.818775389015673
+history/v03,Clay,350,Local + AMG,pass,pass,42.27303972601891

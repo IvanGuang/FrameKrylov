@@ -1,0 +1,87 @@
+suite,task,scene_id,steps,method,backend,primary_status,primary_s,primary_q_pct,strict_status,strict_s,strict_q_pct,last_completed_s,last_completed_runs
+Representative,Buckling (300:1 density),B_g300,120,OEC,Jittor,pass,0.183701731,0.001201347903378756,pass,0.183701731,0.001201347903378756,0.183701731,3
+Representative,Buckling (300:1 density),B_g300,120,L-BFGS-PD,Jittor,pass,0.303576837,0.007542594294510156,pass,0.303576837,0.007542594294510156,0.303576837,3
+Representative,Buckling (300:1 density),B_g300,120,L-BFGS (rest),Jittor,pass,0.667435991,0.0018778934287994736,pass,0.667435991,0.0018778934287994736,0.667435991,3
+Representative,Buckling (300:1 density),B_g300,120,Newton–PCG,Warp,pass,2.766761007,0.007282677183671314,pass,2.766761007,0.007282677183671314,2.766761007,3
+Representative,Buckling (300:1 density),B_g300,120,VBD,Warp,miss,,,miss,,,10.192753564,1
+Representative,Buckling (300:1 density),B_g300,120,StiffGIPC,CUDA,pass,2.518597559,0.17678094952842982,pass,3.871900145,0.03437755087759365,3.871900145,3
+Representative,Buckling (300:1 density),B_g300,120,FGMM,CUDA,miss,,,miss,,,54.760564553,1
+Representative,Buckling (300:1 density),B_g300,120,GNN-SPAI,PyTorch/CUDA,pass,2.318818641,0.1120780826024537,miss,,,2.318818641,3
+Representative,Sheet (300:1 density),A_g300,120,OEC,Jittor,pass,0.438553688,0.0236479164122496,pass,0.438553688,0.0236479164122496,0.438553688,3
+Representative,Sheet (300:1 density),A_g300,120,L-BFGS-PD,Jittor,pass,1.743890684,0.09173419044333088,pass,1.743890684,0.09173419044333088,1.743890684,3
+Representative,Sheet (300:1 density),A_g300,120,L-BFGS (rest),Jittor,pass,3.479800865,0.029241219247400748,pass,3.479800865,0.029241219247400748,3.479800865,3
+Representative,Sheet (300:1 density),A_g300,120,Newton–PCG,Warp,pass,5.561207336,0.024986360203438914,pass,5.561207336,0.024986360203438914,5.561207336,3
+Representative,Sheet (300:1 density),A_g300,120,VBD,Warp,pass,29.65461123,0.4498525514866893,miss,,,43.358296598,1
+Representative,Sheet (300:1 density),A_g300,120,StiffGIPC,CUDA,pass,7.29840531,0.35680316949068647,pass,9.756209112,0.0978482403446241,9.756209112,3
+Representative,Sheet (300:1 density),A_g300,120,FGMM,CUDA,timeout,,,timeout,,,58.125647422,1
+Representative,Sheet (300:1 density),A_g300,120,GNN-SPAI,PyTorch/CUDA,pass,26.615129722,0.19769286629227895,miss,,,26.615129722,3
+Representative,Layered cantilever,dense/D,240,OEC,Jittor,pass,0.438727703,0.00037951164095996676,pass,0.438727703,0.00037951164095996676,0.438727703,3
+Representative,Layered cantilever,dense/D,240,L-BFGS-PD,Jittor,pass,4.186306094,0.15586604505078766,pass,10.112003142,0.008151150423878161,10.112003142,3
+Representative,Layered cantilever,dense/D,240,L-BFGS (rest),Jittor,timeout,,,timeout,,,6.995811001,1
+Representative,Layered cantilever,dense/D,240,Newton–PCG,Warp,pass,3.982782311,0.879770384942124,timeout,,,4.016320685,1
+Representative,Layered cantilever,dense/D,240,VBD,Warp,miss,,,miss,,,22.333285795,1
+Representative,Layered cantilever,dense/D,240,StiffGIPC,CUDA,pass,8.51178046,0.09475823556760715,pass,8.51178046,0.09475823556760715,8.51178046,3
+Representative,Layered cantilever,dense/D,240,FGMM,CUDA,timeout,,,timeout,,,47.38639687,1
+Representative,Layered cantilever,dense/D,240,GNN-SPAI,PyTorch/CUDA,miss,,,miss,,,54.135930942,3
+Representative,Twist (10000:1 modulus),dense/twist_r10000_nu48,96,OEC,Jittor,pass,0.568874325,0.005785474594456913,pass,0.568874325,0.005785474594456913,0.568874325,3
+Representative,Twist (10000:1 modulus),dense/twist_r10000_nu48,96,L-BFGS-PD,Jittor,pass,4.87625811,0.5759884761947437,pass,8.666102665,0.04048169713736136,8.666102665,3
+Representative,Twist (10000:1 modulus),dense/twist_r10000_nu48,96,L-BFGS (rest),Jittor,miss,,,miss,,,55.147889442,1
+Representative,Twist (10000:1 modulus),dense/twist_r10000_nu48,96,Newton–PCG,Warp,timeout,,,timeout,,,3.34813513,1
+Representative,Twist (10000:1 modulus),dense/twist_r10000_nu48,96,VBD,Warp,miss,,,miss,,,7.519456332,1
+Representative,Twist (10000:1 modulus),dense/twist_r10000_nu48,96,StiffGIPC,CUDA,miss,,,miss,,,11.408132187,1
+Representative,Twist (10000:1 modulus),dense/twist_r10000_nu48,96,FGMM,CUDA,miss,,,miss,,,39.545510739,1
+Representative,Twist (10000:1 modulus),dense/twist_r10000_nu48,96,GNN-SPAI,PyTorch/CUDA,miss,,,miss,,,7.65540055,3
+Representative,Tapered tube,orig/F,600,OEC,Jittor,pass,0.14702588,0.004429851223719101,pass,0.14702588,0.004429851223719101,0.14702588,3
+Representative,Tapered tube,orig/F,600,L-BFGS-PD,Jittor,pass,0.269848477,0.02090091521740247,pass,0.269848477,0.02090091521740247,0.269848477,3
+Representative,Tapered tube,orig/F,600,L-BFGS (rest),Jittor,pass,0.137356076,0.0006060126316431173,pass,0.137356076,0.0006060126316431173,0.137356076,3
+Representative,Tapered tube,orig/F,600,Newton–PCG,Warp,pass,1.179891924,0.027512972722034047,pass,1.179891924,0.027512972722034047,1.179891924,3
+Representative,Tapered tube,orig/F,600,VBD,Warp,pass,0.434428891,0.4362378870159281,pass,0.547279799,0.07384171375406927,1.861593162,1
+Representative,Tapered tube,orig/F,600,StiffGIPC,CUDA,pass,2.691755489,0.005829584411594748,pass,2.691755489,0.005829584411594748,2.691755489,3
+Representative,Tapered tube,orig/F,600,FGMM,CUDA,pass,17.719607197,0.29641165202568287,pass,24.845085759,0.02049421953517849,24.845085759,3
+Representative,Tapered tube,orig/F,600,GNN-SPAI,PyTorch/CUDA,pass,2.210083413,0.2626907475923567,miss,,,2.210083413,3
+Representative,P01 Bottle,history/p01,318,OEC,Jittor,pass,0.482745777,0.033239345780277256,pass,0.482745777,0.033239345780277256,0.482745777,3
+Representative,P01 Bottle,history/p01,318,L-BFGS-PD,Jittor,pass,0.338992018,0.33405004288794504,pass,0.577050809,0.07271945052250704,0.577050809,3
+Representative,P01 Bottle,history/p01,318,L-BFGS (rest),Jittor,pass,0.655420214,0.05126358795920587,pass,0.655420214,0.05126358795920587,0.655420214,3
+Representative,P01 Bottle,history/p01,318,Newton–PCG,Warp,pass,1.012219818,0.29693763633715303,pass,1.426642894,0.045458445706053105,1.426642894,3
+Representative,P01 Bottle,history/p01,318,VBD,Warp,untested,,,untested,,,,
+Representative,P01 Bottle,history/p01,318,StiffGIPC,CUDA,untested,,,untested,,,,
+Representative,P01 Bottle,history/p01,318,FGMM,CUDA,untested,,,untested,,,,
+Representative,P01 Bottle,history/p01,318,GNN-SPAI,PyTorch/CUDA,miss,,,miss,,,14.501506356,3
+Representative,V03 Rolling clay,history/v03,350,OEC,Jittor,pass,3.653787878,0.232435422622793,pass,4.55016493,0.04906505138771789,4.55016493,3
+Representative,V03 Rolling clay,history/v03,350,L-BFGS-PD,Jittor,pass,8.863520467,0.9866055237143189,timeout,,,16.197901315,1
+Representative,V03 Rolling clay,history/v03,350,L-BFGS (rest),Jittor,pass,17.895684107,0.3696519088911967,pass,38.102063363,0.09488462477969406,38.102063363,3
+Representative,V03 Rolling clay,history/v03,350,Newton–PCG,Warp,pass,9.582627528,0.12334540172351342,pass,16.523878133,0.027837880991732535,16.523878133,3
+Representative,V03 Rolling clay,history/v03,350,VBD,Warp,untested,,,untested,,,,
+Representative,V03 Rolling clay,history/v03,350,StiffGIPC,CUDA,untested,,,untested,,,,
+Representative,V03 Rolling clay,history/v03,350,FGMM,CUDA,untested,,,untested,,,,
+Representative,V03 Rolling clay,history/v03,350,GNN-SPAI,PyTorch/CUDA,miss,,,miss,,,5.773638636,3
+Material transfer,P01 Bottle,history/p01,318,OEC,Jittor,pass,0.482745777,0.033239345780277256,pass,0.482745777,0.033239345780277256,0.482745777,3
+Material transfer,P01 Bottle,history/p01,318,L-BFGS-PD,Jittor,pass,0.338992018,0.33405004288794504,pass,0.577050809,0.07271945052250704,0.577050809,3
+Material transfer,P01 Bottle,history/p01,318,L-BFGS (rest),Jittor,pass,0.655420214,0.05126358795920587,pass,0.655420214,0.05126358795920587,0.655420214,3
+Material transfer,P01 Bottle,history/p01,318,Newton–PCG,Warp,pass,1.012219818,0.29693763633715303,pass,1.426642894,0.045458445706053105,1.426642894,3
+Material transfer,P01 Bottle,history/p01,318,GNN-SPAI,PyTorch/CUDA,miss,,,miss,,,14.501506356,3
+Material transfer,P02 Center bend,history/p02,318,OEC,Jittor,pass,0.22396759,0.009437042722860623,pass,0.22396759,0.009437042722860623,0.22396759,3
+Material transfer,P02 Center bend,history/p02,318,L-BFGS-PD,Jittor,pass,0.175796487,0.1420740966186307,pass,0.331389822,0.017081527658814794,0.331389822,3
+Material transfer,P02 Center bend,history/p02,318,L-BFGS (rest),Jittor,pass,0.292442552,0.019215402688799198,pass,0.292442552,0.019215402688799198,0.292442552,3
+Material transfer,P02 Center bend,history/p02,318,Newton–PCG,Warp,pass,0.908905788,0.1562225593296121,pass,1.072795142,0.02065283394128097,1.072795142,3
+Material transfer,P02 Center bend,history/p02,318,GNN-SPAI,PyTorch/CUDA,miss,,,miss,,,6.958167444,3
+Material transfer,P05 Reverse bend,history/p05,318,OEC,Jittor,pass,0.280597028,0.05536269785855309,pass,0.280597028,0.05536269785855309,0.280597028,3
+Material transfer,P05 Reverse bend,history/p05,318,L-BFGS-PD,Jittor,pass,0.214468796,0.41636555447955903,pass,0.61339246,0.01973511387797453,0.61339246,3
+Material transfer,P05 Reverse bend,history/p05,318,L-BFGS (rest),Jittor,pass,0.360749659,0.04775558307659904,pass,0.360749659,0.04775558307659904,0.360749659,3
+Material transfer,P05 Reverse bend,history/p05,318,Newton–PCG,Warp,pass,1.16973547,0.059379523128717734,pass,1.16973547,0.059379523128717734,1.16973547,3
+Material transfer,P05 Reverse bend,history/p05,318,GNN-SPAI,PyTorch/CUDA,miss,,,miss,,,6.033453741,3
+Material transfer,V01 Sponge,history/v01,356,OEC,Jittor,pass,2.459870868,0.00223212873476043,pass,2.459870868,0.00223212873476043,2.459870868,3
+Material transfer,V01 Sponge,history/v01,356,L-BFGS-PD,Jittor,pass,4.243832212,0.02078116548336518,pass,4.243832212,0.02078116548336518,4.243832212,3
+Material transfer,V01 Sponge,history/v01,356,L-BFGS (rest),Jittor,pass,4.605938013,0.009596585274864004,pass,4.605938013,0.009596585274864004,4.605938013,3
+Material transfer,V01 Sponge,history/v01,356,Newton–PCG,Warp,pass,1.123455377,0.0006637538695972071,pass,1.123455377,0.0006637538695972071,1.123455377,3
+Material transfer,V01 Sponge,history/v01,356,GNN-SPAI,PyTorch/CUDA,miss,,,miss,,,7.663925539,3
+Material transfer,V02 Kneading,history/v02,320,OEC,Jittor,pass,3.319355987,0.014959263192069921,pass,3.319355987,0.014959263192069921,3.319355987,3
+Material transfer,V02 Kneading,history/v02,320,L-BFGS-PD,Jittor,pass,4.062564692,0.059953050042342956,pass,4.062564692,0.059953050042342956,4.062564692,3
+Material transfer,V02 Kneading,history/v02,320,L-BFGS (rest),Jittor,pass,4.496017338,0.017657944889881476,pass,4.496017338,0.017657944889881476,4.496017338,3
+Material transfer,V02 Kneading,history/v02,320,Newton–PCG,Warp,pass,1.711947133,0.004415167268735208,pass,1.711947133,0.004415167268735208,1.711947133,3
+Material transfer,V02 Kneading,history/v02,320,GNN-SPAI,PyTorch/CUDA,miss,,,miss,,,9.324538001,3
+Material transfer,V03 Rolling clay,history/v03,350,OEC,Jittor,pass,3.653787878,0.232435422622793,pass,4.55016493,0.04906505138771789,4.55016493,3
+Material transfer,V03 Rolling clay,history/v03,350,L-BFGS-PD,Jittor,pass,8.863520467,0.9866055237143189,timeout,,,16.197901315,1
+Material transfer,V03 Rolling clay,history/v03,350,L-BFGS (rest),Jittor,pass,17.895684107,0.3696519088911967,pass,38.102063363,0.09488462477969406,38.102063363,3
+Material transfer,V03 Rolling clay,history/v03,350,Newton–PCG,Warp,pass,9.582627528,0.12334540172351342,pass,16.523878133,0.027837880991732535,16.523878133,3
+Material transfer,V03 Rolling clay,history/v03,350,GNN-SPAI,PyTorch/CUDA,miss,,,miss,,,5.773638636,3

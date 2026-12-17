@@ -1,0 +1,4 @@
+method,tested,primary_passes,primary_mean_s,strict_passes,strict_mean_s
+OEC (PCG),7,7,8.074604428887367,7,8.074604428887367
+BoomerAMG,7,7,32.02091418983255,7,32.02091418983255
+Local + AMG,7,6,32.93320570962628,6,32.93320570962628

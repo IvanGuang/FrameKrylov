@@ -1,0 +1,17 @@
+suite,tasks,method,backend,tested,primary_passes,primary_mean_s,strict_passes,strict_mean_s
+Representative,7,OEC,Jittor,7,7,0.844773855,7,0.972827719
+Representative,7,L-BFGS-PD,Jittor,7,7,2.940341812,6,3.612078769
+Representative,7,L-BFGS (rest),Jittor,7,5,4.567139451,5,8.608415302
+Representative,7,Newton–PCG,Warp,7,6,4.01424832,5,5.491676259
+Representative,7,VBD,Warp,5,2,15.04452006,1,0.547279799
+Representative,7,StiffGIPC,CUDA,5,4,5.255134705,4,6.207911302
+Representative,7,FGMM,CUDA,5,1,17.719607197,1,24.845085759
+Representative,7,GNN-SPAI,PyTorch/CUDA,7,3,10.381343925,0,
+Material transfer,6,OEC,Jittor,6,6,1.736720855,6,1.88611703
+Material transfer,6,L-BFGS-PD,Jittor,6,6,2.983195779,5,1.965645999
+Material transfer,6,L-BFGS (rest),Jittor,6,6,4.717708647,6,8.085438523
+Material transfer,6,Newton–PCG,Warp,6,6,2.584815186,6,3.838075692
+Material transfer,6,GNN-SPAI,PyTorch/CUDA,6,0,,0,
+General,60,OEC,Jittor,60,60,0.370272676,60,0.370272676
+General,60,OEC,Warp,60,60,0.375900821,60,0.375900821
+General,60,L-BFGS-PD,Jittor,54,54,2.465322945,53,2.937396621
