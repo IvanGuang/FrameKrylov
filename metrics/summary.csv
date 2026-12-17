@@ -3,6 +3,8 @@ Representative,7,OEC,Jittor,7,7,0.844773855,7,0.972827719
 Representative,7,L-BFGS-PD,Jittor,7,7,2.940341812,6,3.612078769
 Representative,7,L-BFGS (rest),Jittor,7,5,4.567139451,5,8.608415302
 Representative,7,Newton–PCG,Warp,7,6,4.01424832,5,5.491676259
+Representative,7,Newton–BoomerAMG,CUDA,7,7,22.498737533,7,23.834334092
+Representative,7,Newton–Local+AMG,CUDA,7,7,26.576691881,7,28.115980988
 Representative,7,VBD,Warp,5,2,15.04452006,1,0.547279799
 Representative,7,StiffGIPC,CUDA,5,4,5.255134705,4,6.207911302
 Representative,7,FGMM,CUDA,5,1,17.719607197,1,24.845085759

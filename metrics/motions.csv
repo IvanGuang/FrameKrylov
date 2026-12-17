@@ -3,6 +3,8 @@ Representative,Buckling (300:1 density),B_g300,120,OEC,Jittor,pass,0.183701731,0
 Representative,Buckling (300:1 density),B_g300,120,L-BFGS-PD,Jittor,pass,0.303576837,0.007542594294510156,pass,0.303576837,0.007542594294510156,0.303576837,3
 Representative,Buckling (300:1 density),B_g300,120,L-BFGS (rest),Jittor,pass,0.667435991,0.0018778934287994736,pass,0.667435991,0.0018778934287994736,0.667435991,3
 Representative,Buckling (300:1 density),B_g300,120,Newton–PCG,Warp,pass,2.766761007,0.007282677183671314,pass,2.766761007,0.007282677183671314,2.766761007,3
+Representative,Buckling (300:1 density),B_g300,120,Newton–BoomerAMG,CUDA,pass,4.030760758,0.02388900408193143,pass,4.030760758,0.02388900408193143,4.030760758,3
+Representative,Buckling (300:1 density),B_g300,120,Newton–Local+AMG,CUDA,pass,4.24513218,0.02388900408193143,pass,4.24513218,0.02388900408193143,4.24513218,3
 Representative,Buckling (300:1 density),B_g300,120,VBD,Warp,miss,,,miss,,,10.192753564,1
 Representative,Buckling (300:1 density),B_g300,120,StiffGIPC,CUDA,pass,2.518597559,0.17678094952842982,pass,3.871900145,0.03437755087759365,3.871900145,3
 Representative,Buckling (300:1 density),B_g300,120,FGMM,CUDA,miss,,,miss,,,54.760564553,1
@@ -11,6 +13,8 @@ Representative,Sheet (300:1 density),A_g300,120,OEC,Jittor,pass,0.438553688,0.02
 Representative,Sheet (300:1 density),A_g300,120,L-BFGS-PD,Jittor,pass,1.743890684,0.09173419044333088,pass,1.743890684,0.09173419044333088,1.743890684,3
 Representative,Sheet (300:1 density),A_g300,120,L-BFGS (rest),Jittor,pass,3.479800865,0.029241219247400748,pass,3.479800865,0.029241219247400748,3.479800865,3
 Representative,Sheet (300:1 density),A_g300,120,Newton–PCG,Warp,pass,5.561207336,0.024986360203438914,pass,5.561207336,0.024986360203438914,5.561207336,3
+Representative,Sheet (300:1 density),A_g300,120,Newton–BoomerAMG,CUDA,pass,22.709454597,0.0656126364180094,pass,22.709454597,0.0656126364180094,22.709454597,3
+Representative,Sheet (300:1 density),A_g300,120,Newton–Local+AMG,CUDA,pass,23.559910981,0.0656126364180094,pass,23.559910981,0.0656126364180094,23.559910981,3
 Representative,Sheet (300:1 density),A_g300,120,VBD,Warp,pass,29.65461123,0.4498525514866893,miss,,,43.358296598,1
 Representative,Sheet (300:1 density),A_g300,120,StiffGIPC,CUDA,pass,7.29840531,0.35680316949068647,pass,9.756209112,0.0978482403446241,9.756209112,3
 Representative,Sheet (300:1 density),A_g300,120,FGMM,CUDA,timeout,,,timeout,,,58.125647422,1
@@ -19,6 +23,8 @@ Representative,Layered cantilever,dense/D,240,OEC,Jittor,pass,0.438727703,0.0003
 Representative,Layered cantilever,dense/D,240,L-BFGS-PD,Jittor,pass,4.186306094,0.15586604505078766,pass,10.112003142,0.008151150423878161,10.112003142,3
 Representative,Layered cantilever,dense/D,240,L-BFGS (rest),Jittor,timeout,,,timeout,,,6.995811001,1
 Representative,Layered cantilever,dense/D,240,Newton–PCG,Warp,pass,3.982782311,0.879770384942124,timeout,,,4.016320685,1
+Representative,Layered cantilever,dense/D,240,Newton–BoomerAMG,CUDA,pass,29.918251808,0.008436882788926757,pass,29.918251808,0.008436882788926757,29.918251808,3
+Representative,Layered cantilever,dense/D,240,Newton–Local+AMG,CUDA,pass,45.948781338,0.010455223628402219,pass,45.948781338,0.010455223628402219,45.948781338,3
 Representative,Layered cantilever,dense/D,240,VBD,Warp,miss,,,miss,,,22.333285795,1
 Representative,Layered cantilever,dense/D,240,StiffGIPC,CUDA,pass,8.51178046,0.09475823556760715,pass,8.51178046,0.09475823556760715,8.51178046,3
 Representative,Layered cantilever,dense/D,240,FGMM,CUDA,timeout,,,timeout,,,47.38639687,1
@@ -27,6 +33,8 @@ Representative,Twist (10000:1 modulus),dense/twist_r10000_nu48,96,OEC,Jittor,pas
 Representative,Twist (10000:1 modulus),dense/twist_r10000_nu48,96,L-BFGS-PD,Jittor,pass,4.87625811,0.5759884761947437,pass,8.666102665,0.04048169713736136,8.666102665,3
 Representative,Twist (10000:1 modulus),dense/twist_r10000_nu48,96,L-BFGS (rest),Jittor,miss,,,miss,,,55.147889442,1
 Representative,Twist (10000:1 modulus),dense/twist_r10000_nu48,96,Newton–PCG,Warp,timeout,,,timeout,,,3.34813513,1
+Representative,Twist (10000:1 modulus),dense/twist_r10000_nu48,96,Newton–BoomerAMG,CUDA,pass,44.2767935,0.028580084437582823,pass,44.2767935,0.028580084437582823,44.2767935,3
+Representative,Twist (10000:1 modulus),dense/twist_r10000_nu48,96,Newton–Local+AMG,CUDA,pass,46.355507145,0.028580084437582823,pass,46.355507145,0.028580084437582823,46.355507145,3
 Representative,Twist (10000:1 modulus),dense/twist_r10000_nu48,96,VBD,Warp,miss,,,miss,,,7.519456332,1
 Representative,Twist (10000:1 modulus),dense/twist_r10000_nu48,96,StiffGIPC,CUDA,miss,,,miss,,,11.408132187,1
 Representative,Twist (10000:1 modulus),dense/twist_r10000_nu48,96,FGMM,CUDA,miss,,,miss,,,39.545510739,1
@@ -35,6 +43,8 @@ Representative,Tapered tube,orig/F,600,OEC,Jittor,pass,0.14702588,0.004429851223
 Representative,Tapered tube,orig/F,600,L-BFGS-PD,Jittor,pass,0.269848477,0.02090091521740247,pass,0.269848477,0.02090091521740247,0.269848477,3
 Representative,Tapered tube,orig/F,600,L-BFGS (rest),Jittor,pass,0.137356076,0.0006060126316431173,pass,0.137356076,0.0006060126316431173,0.137356076,3
 Representative,Tapered tube,orig/F,600,Newton–PCG,Warp,pass,1.179891924,0.027512972722034047,pass,1.179891924,0.027512972722034047,1.179891924,3
+Representative,Tapered tube,orig/F,600,Newton–BoomerAMG,CUDA,pass,8.98018501,0.14333605177694012,pass,11.668450533,0.0003501127806316419,11.668450533,3
+Representative,Tapered tube,orig/F,600,Newton–Local+AMG,CUDA,pass,11.917447735,0.14333605177694012,pass,15.423716269,0.0003501127806316419,15.423716269,3
 Representative,Tapered tube,orig/F,600,VBD,Warp,pass,0.434428891,0.4362378870159281,pass,0.547279799,0.07384171375406927,1.861593162,1
 Representative,Tapered tube,orig/F,600,StiffGIPC,CUDA,pass,2.691755489,0.005829584411594748,pass,2.691755489,0.005829584411594748,2.691755489,3
 Representative,Tapered tube,orig/F,600,FGMM,CUDA,pass,17.719607197,0.29641165202568287,pass,24.845085759,0.02049421953517849,24.845085759,3
@@ -43,6 +53,8 @@ Representative,P01 Bottle,history/p01,318,OEC,Jittor,pass,0.482745777,0.03323934
 Representative,P01 Bottle,history/p01,318,L-BFGS-PD,Jittor,pass,0.338992018,0.33405004288794504,pass,0.577050809,0.07271945052250704,0.577050809,3
 Representative,P01 Bottle,history/p01,318,L-BFGS (rest),Jittor,pass,0.655420214,0.05126358795920587,pass,0.655420214,0.05126358795920587,0.655420214,3
 Representative,P01 Bottle,history/p01,318,Newton–PCG,Warp,pass,1.012219818,0.29693763633715303,pass,1.426642894,0.045458445706053105,1.426642894,3
+Representative,P01 Bottle,history/p01,318,Newton–BoomerAMG,CUDA,pass,13.826207214,0.022166735516891196,pass,13.826207214,0.022166735516891196,13.826207214,3
+Representative,P01 Bottle,history/p01,318,Newton–Local+AMG,CUDA,pass,15.697841381,0.022166735516891196,pass,15.697841381,0.022166735516891196,15.697841381,3
 Representative,P01 Bottle,history/p01,318,VBD,Warp,untested,,,untested,,,,
 Representative,P01 Bottle,history/p01,318,StiffGIPC,CUDA,untested,,,untested,,,,
 Representative,P01 Bottle,history/p01,318,FGMM,CUDA,untested,,,untested,,,,
@@ -51,6 +63,8 @@ Representative,V03 Rolling clay,history/v03,350,OEC,Jittor,pass,3.653787878,0.23
 Representative,V03 Rolling clay,history/v03,350,L-BFGS-PD,Jittor,pass,8.863520467,0.9866055237143189,timeout,,,16.197901315,1
 Representative,V03 Rolling clay,history/v03,350,L-BFGS (rest),Jittor,pass,17.895684107,0.3696519088911967,pass,38.102063363,0.09488462477969406,38.102063363,3
 Representative,V03 Rolling clay,history/v03,350,Newton–PCG,Warp,pass,9.582627528,0.12334540172351342,pass,16.523878133,0.027837880991732535,16.523878133,3
+Representative,V03 Rolling clay,history/v03,350,Newton–BoomerAMG,CUDA,pass,33.749509843,0.6023278984087287,pass,40.410420235,0.014964658250765213,40.410420235,3
+Representative,V03 Rolling clay,history/v03,350,Newton–Local+AMG,CUDA,pass,38.312222404,0.6023278984087287,pass,45.580977623,0.014964658250765213,45.580977623,3
 Representative,V03 Rolling clay,history/v03,350,VBD,Warp,untested,,,untested,,,,
 Representative,V03 Rolling clay,history/v03,350,StiffGIPC,CUDA,untested,,,untested,,,,
 Representative,V03 Rolling clay,history/v03,350,FGMM,CUDA,untested,,,untested,,,,
